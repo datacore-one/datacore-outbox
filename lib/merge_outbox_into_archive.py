@@ -29,7 +29,7 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = next((p for p in Path(__file__).resolve().parents if (p / ".datacore" / "lib").is_dir()), Path(__file__).resolve().parents[2])
 TEMPLATE = ROOT / ".datacore/modules/outbox/templates/outbox-routing.yaml"
 STOCK_README_FIRST_LINE = "# 4-outbox"
 JUNK = {".DS_Store", ".gitkeep"}
